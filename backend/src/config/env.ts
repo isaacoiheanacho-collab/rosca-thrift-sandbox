@@ -49,7 +49,7 @@ const EnvSchema = z.object({
   VAPID_PRIVATE_KEY: z.string().min(20).optional(),
   VAPID_SUBJECT: z.string().min(5).default('mailto:noreply@rosca.local'),
 
-  CORS_ORIGINS: z.string().default('http://localhost:3000'),
+  CORS_ORIGINS: z.string().default('http://localhost:3005'),
 
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 
@@ -59,7 +59,7 @@ const EnvSchema = z.object({
   CIRCLE_SIZE: z.coerce.number().int().refine((value) => value === 5, 'must be 5 for the five-member sandbox trial').default(5),
   PLATFORM_FEE_BPS: z.coerce.number().int().nonnegative().default(0),
   // TVC annual rate is derived from contribution and circle size at tenure activation.
-  BRANCH_JOIN_BASE_URL: z.string().url().default('http://localhost:3000/join'),
+  BRANCH_JOIN_BASE_URL: z.string().url().default('http://localhost:3005/join'),
 
   // TextBee SMS
   TEXTBEE_API_KEY: z.string().min(1),
